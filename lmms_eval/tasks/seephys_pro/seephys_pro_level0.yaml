@@ -1,0 +1,3 @@
+task: "seephys_pro_level0"
+test_split: level0
+include: _default_template_seephys_pro.yaml

@@ -1,0 +1,17 @@
+{{ content | trim }}
+
+{% if has_chinese | default(false) %}
+请先在 <thinking> </thinking> 中给出简洁推理（可省略）。
+最终答案必须且只能放在 <answer> </answer> 中，不要输出其他最终结论文本。
+规则：
+- 选择题：只写选项字母（多选连写，如 AB）。
+- 数值题：只写数值结果；若题目要求单位或有效数字，请严格满足。
+- 若不确定，也必须给出非空 <answer>...</answer>。
+{% else %}
+First, provide brief reasoning inside <thinking> </thinking> (optional).
+Your final answer must appear only inside <answer> </answer>, with no extra final text.
+Rules:
+- Multiple choice: output only option letter(s), e.g., AB.
+- Numeric question: output only the numeric result; strictly follow unit/significant-figure requirements if asked.
+- Even when uncertain, you must provide a non-empty <answer>...</answer>.
+{% endif %}

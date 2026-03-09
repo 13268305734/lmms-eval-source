@@ -1,0 +1,30 @@
+task: hipho_ipho_2025
+dataset_path: SciYu/HiPhO
+dataset_kwargs:
+  token: True
+  data_files: "data/IPhO_2025.json"
+test_split: train
+output_type: generate_until
+doc_to_visual: !function utils.hipho_doc_to_visual
+doc_to_text: !function utils.hipho_doc_to_text
+doc_to_target: !function utils.hipho_doc_to_target
+process_results: !function utils.hipho_process_results
+
+generation_kwargs:
+  max_new_tokens: 4096
+  temperature: 0
+  top_p: 1.0
+  num_beams: 1
+  do_sample: false
+
+metric_list:
+  - metric: score
+    aggregation: !function utils.hipho_sum_score
+    higher_is_better: true
+  - metric: accuracy
+    aggregation: mean
+    higher_is_better: true
+
+metadata:
+  version: 0.0
+  eval_model_name: "deepseek-ai/DeepSeek-V3.2"

@@ -1,0 +1,8 @@
+group: phyx_mini
+task:
+  - phyx_mini_mc
+  - phyx_mini_oe
+metadata:
+  version: 0.0
+  eval_model_name: "deepseek-ai/DeepSeek-V3.2"
+  quick_extract: false

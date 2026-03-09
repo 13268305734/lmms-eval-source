@@ -1,0 +1,34 @@
+dataset_path: Quinn777/SeePhys_units
+dataset_kwargs:
+  token: True
+task: "seephys"
+test_split: train
+output_type: generate_until
+
+doc_to_visual: !function seephys_utils.seephys_doc_to_visual
+doc_to_text: !function seephys_utils.seephys_doc_to_text
+doc_to_target: "answer" 
+
+process_results: !function seephys_utils.seephys_process_results
+
+metric_list:
+  - metric: eval_results
+    aggregation: !function seephys_utils.seephys_aggregate_results
+    higher_is_better: true
+  - metric: key_info_hit_rate
+    aggregation: !function seephys_utils.seephys_aggregate_key_info_hit_rate
+    higher_is_better: true
+
+metadata:
+  version: 0.0
+  # 用于 LLM-as-a-judge 的评估模型 
+  eval_model_name: "deepseek-ai/DeepSeek-V3.2"
+  # 设为 false 以启用 LLM-as-a-judge (推荐)
+  # 设为 true 将只使用正则表达式进行快速（但不准确）的评估
+  quick_extract: false
+  max_new_tokens: 4096
+  process_results_workers: 8
+  process_results_max_in_flight: 32
+  metric_output_mode: both
+  key_info_max_retries: 3
+  key_info_temperature: 0.2

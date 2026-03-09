@@ -1,0 +1,27 @@
+dataset_path: Quinn777/human0112_split
+dataset_kwargs:
+  token: True
+task: "human0112_test"
+test_split: test
+output_type: generate_until
+
+doc_to_visual: !function human0112_test_utils.human0112_test_doc_to_visual
+doc_to_text: !function human0112_test_utils.human0112_test_doc_to_text
+doc_to_target: "answer" 
+
+process_results: !function human0112_test_utils.human0112_test_process_results
+
+metric_list:
+  - metric: eval_results
+    aggregation: !function human0112_test_utils.human0112_test_aggregate_results
+    higher_is_better: true
+
+metadata:
+  version: 0.0
+  # 用于 LLM-as-a-judge 的评估模型 
+  eval_model_name: "deepseek-ai/DeepSeek-V3.2"
+  # 设为 false 以启用 LLM-as-a-judge (推荐)
+  # 设为 true 将只使用正则表达式进行快速（但不准确）的评估
+  quick_extract: false
+  max_new_tokens: 4096
+

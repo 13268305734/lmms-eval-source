@@ -1,0 +1,11 @@
+group: seephys_pro
+task:
+  - seephys_pro_level0
+  - seephys_pro_level1
+  - seephys_pro_level2
+  - seephys_pro_level3
+
+metadata:
+  version: 0.0
+  eval_model_name: "gpt-5.2"
+  quick_extract: false

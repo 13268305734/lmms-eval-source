@@ -1,0 +1,3 @@
+task: "seephys_pro_all"
+test_split: all
+include: _default_template_seephys_pro.yaml
